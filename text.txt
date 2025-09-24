@@ -1,1 +1,78 @@
-typeScript basic
+////////////////////
+//Basics 01
+
+// type annotations ->   also called variable types, we just to add :Type after variable name.
+
+//string
+const myAwesomeVariable :string = "So awaesome";
+let myFavoriteMovie : string = "chungking express";
+
+// myFavoriteMovie = 18; will throw Error
+
+//boolean
+let gameOver: boolean = false;
+gameOver = true;
+
+// type inference -> refers to typescript's compiler ability to infer certain types based on certain value in our code. typescipt can remember value's type even if we have not provided a type anotation. and it will enforce that type going forward. 
+let tvShow ="The sopranos" // due to type inference type scirpt will set the type of tvShow to string 
+//tvShow =12 // will throw error since its already typed to string.
+
+//any -> its an escape hatch, it turn off the type checking
+
+let thing: any ="hello";
+thing = 1; // see not getting error.
+ 
+
+const movies = ['aliens', "the hateful eight", "the thing"];
+//let foundMovie; // its setting as any since, we didnt annotate any type and didnt initialize with value.
+
+let foundMovie : string ="";
+ for(let movie of movies){
+    if(movie === "aliens"){ 
+    foundMovie = "aliens"
+    }
+ }
+    // foundMovie = 1 //
+
+ console.log(foundMovie)
+
+
+//function parameter anotation;
+
+// function square(num){ // set this parameter to any type 
+//     return num * num
+// }
+// square("any");
+// console.log(square(2))
+
+function greet(person: string) {
+    return `Hi, ${person}!`
+}
+
+greet("sujit")
+// greet(32) // error
+
+//default parameters 
+
+function greetWithDefault(person: string = "stanger") {
+    return `Hi, ${person}!`
+}
+
+console.log(greetWithDefault());
+console.log(greetWithDefault("Tony"))
+
+// function return type 
+
+function square(num :number):number {
+    return num * num
+}
+
+function randomType(num: number){ // this will implicitly set type to number or string as the condition based on our return value.
+    if(Math.random() < 0.5) {
+        return num.toString()
+    }
+
+    return num
+}
+
+// void -> void is a return type for function that dont return anything. It mean just that this data is void of any data.
