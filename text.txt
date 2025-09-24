@@ -76,3 +76,29 @@ function randomType(num: number){ // this will implicitly set type to number or 
 }
 
 // void -> void is a return type for function that dont return anything. It mean just that this data is void of any data.
+
+// never -> the never type represent the value that never occures.we might use it to anotate a function that always throw an execption/error block , or a function that never finishes .
+
+function gameLoop():never {
+    while (true) {
+        console.log("Game loop runs")
+    }
+}
+
+
+
+//OBject is ts
+
+const dog = {
+    name: "Elton",
+    breed: "Shepherd",
+    age: 0.5,
+}
+
+function printName(person : {first : string, last: string} ) : void{
+        console.log(
+            `${person.first} : ${person.last}`
+        )
+}
+
+printName({first : "Lohith", last : "Kapoor"})
