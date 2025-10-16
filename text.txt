@@ -1,10 +1,10 @@
 ////////////////////
 //Basics 01
 
-// type annotations ->   also called variable types, we just to add :Type after variable name.
+//// type annotations ->   also called variable types, we just to add :Type after variable name.
 
 //string
-const myAwesomeVariable :string = "So awaesome";
+const myAwesomeVariable : string = "So awesome";
 let myFavoriteMovie : string = "chungking express";
 
 // myFavoriteMovie = 18; will throw Error
@@ -13,11 +13,12 @@ let myFavoriteMovie : string = "chungking express";
 let gameOver: boolean = false;
 gameOver = true;
 
-// type inference -> refers to typescript's compiler ability to infer certain types based on certain value in our code. typescipt can remember value's type even if we have not provided a type anotation. and it will enforce that type going forward. 
-let tvShow ="The sopranos" // due to type inference type scirpt will set the type of tvShow to string 
-//tvShow =12 // will throw error since its already typed to string.
+//// type inference -> refers to typescript's compiler ability to infer(a logical conclusion) certain types based on certain value in our code. typescipt can remember value's type even if we have not provided a type anotation. and it will enforce that type going forward. 
+let tvShow ="The sopranos" // due to type inference type script will set the type of tvShow to string 
 
-//any -> its an escape hatch, it turn off the type checking
+//tvShow = 12 // will throw error since its already typed to string.
+
+////any -> its an escape hatch, it turn off the type checking
 
 let thing: any ="hello";
 thing = 1; // see not getting error.
@@ -26,24 +27,24 @@ thing = 1; // see not getting error.
 const movies = ['aliens', "the hateful eight", "the thing"];
 //let foundMovie; // its setting as any since, we didnt annotate any type and didnt initialize with value.
 
-let foundMovie : string ="";
+let foundMovie : string = "";
  for(let movie of movies){
     if(movie === "aliens"){ 
     foundMovie = "aliens"
     }
  }
-    // foundMovie = 1 //
+    // foundMovie = 1 // will get error if we are declaring foundMovie as string.
 
- console.log(foundMovie)
+console.log(foundMovie)
 
+////function parameter anotation;
 
-//function parameter anotation;
+ function square(num){ // set this parameter to any type 
+     return num * num
+ }
+ square("any");
 
-// function square(num){ // set this parameter to any type 
-//     return num * num
-// }
-// square("any");
-// console.log(square(2))
+console.log(square(2))
 
 function greet(person: string) {
     return `Hi, ${person}!`
@@ -52,7 +53,7 @@ function greet(person: string) {
 greet("sujit")
 // greet(32) // error
 
-//default parameters 
+////default parameters
 
 function greetWithDefault(person: string = "stanger") {
     return `Hi, ${person}!`
@@ -61,7 +62,7 @@ function greetWithDefault(person: string = "stanger") {
 console.log(greetWithDefault());
 console.log(greetWithDefault("Tony"))
 
-// function return type 
+//function return type 
 
 function square(num :number):number {
     return num * num
@@ -77,15 +78,13 @@ function randomType(num: number){ // this will implicitly set type to number or 
 
 // void -> void is a return type for function that dont return anything. It mean just that this data is void of any data.
 
-// never -> the never type represent the value that never occures.we might use it to anotate a function that always throw an execption/error block , or a function that never finishes .
+// never -> the never type represent the value that never occures. we might use it to anotate a function that always throw an execption/error block , or a function that never finishes .
 
 function gameLoop():never {
     while (true) {
         console.log("Game loop runs")
     }
 }
-
-
 
 //OBject is ts
 
@@ -102,3 +101,104 @@ function printName(person : {first : string, last: string} ) : void{
 }
 
 printName({first : "Lohith", last : "Kapoor"})
+
+function randomCoordinate() : {x: number, y: number} {}
+
+// return type as number 
+function randomCoordinate(): { x: number; y: number } {
+  return { x: Math.random(), y: Math.random() };
+}
+
+
+//Type alias -> instead of writing out object types in an annotations, we can declare them seperately in a type alias, which are simply the desired shape of the object. this allow us the make our code more readable and even more reusable.
+
+let coordinate: { x: number; y: number } = { x: 32, y: 65 };
+
+type Point = {
+  x: number;
+  y: number;
+};
+
+function randomCoordinate(): Point {
+  return { x: Math.random(), y: Math.random() };
+}
+
+function doublePoint(point: Point): {
+  x: number;
+  y: number;
+} {
+  return { x: point.x * 2, y: point.y * 2 };
+}
+
+//nested objects example
+
+type Song = {
+  title: string;
+  artist: string;
+  numStreams: number;
+  credits: { producer: string; writer: string };
+};
+
+function calculatePayout(song: Song): number {
+  return song.numStreams * 0.342;
+}
+
+function printSong(song: Song): void {
+  console.log(`${song.title}`);
+}
+
+const myFavSong: Song = {
+  title: "Kadalanu",
+  artist: "Rukmini Vasant",
+  numStreams: 1431313,
+  credits: {
+    producer: "Charan Raj",
+    writer: "Rakshit",
+  },
+};
+
+const earning = calculatePayout(myFavSong);
+
+console.log(earning);
+printSong(myFavSong);
+
+//optional properties 
+type Point = {
+  x: number;
+  y: number;
+  z?: number; //?to amke it optional
+};
+
+//read-only modifier
+
+type User = {
+  readonly id: number;
+  username: string;
+};
+
+const user: User = {
+  id: 12345,
+  username: "catwoman",
+};
+
+console.log(user.id);
+user.id = 313; // getting error here since, id is readonly
+
+//intersection type
+
+type Circle = {
+  
+  radius: number;
+};
+
+type Colorful = {
+  color: string;
+};
+
+//intersection
+type ColorfulCircles = Circle & Colorful;
+
+const happyFace: ColorfulCircles = {
+  radius: 4,
+  color: "blue",
+};
